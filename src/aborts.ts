@@ -50,6 +50,10 @@ export const ACCESS_GATE_ABORTS: Readonly<Record<number, AccessGateAbort>> = Obj
     message:
       'A gate cannot switch between unlimited and single-use passes; only the number of uses of a single-use gate can change.',
   },
+  17: {
+    name: 'E_FEE_TOO_HIGH',
+    message: 'That fee is above the platform ceiling (0.1 SUI for the minimum commission, 10 SUI for the free-gate fee).',
+  },
 })
 
 /** How deep `findAbort` follows `.error` wrappers (a two-object cycle must not overflow the stack). */

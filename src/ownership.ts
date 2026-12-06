@@ -109,7 +109,9 @@ export function parseOwnedAccessNft(entry: unknown, nftType: string): OwnedAcces
   const variant = parseVariant(inner?.variant)
   // Any missing piece fails the whole parse.
   if (!gateId || !objectId || !variant) return null
-  return { objectId, gateId, variant }
+  // The mint-time snapshot is a plain boolean; anything else (or an older package without the field) is left unset, never guessed.
+  const autoBurn = inner?.auto_burn_at_zero
+  return typeof autoBurn === 'boolean' ? { objectId, gateId, variant, autoBurnAtZero: autoBurn } : { objectId, gateId, variant }
 }
 
 /**

@@ -98,6 +98,7 @@ export const STRUCT_SCHEMAS: Record<string, [name: string, type: string][]> = {
     ['gate_id', '0x2::object::ID'],
     ['variant', '$PKG::access_gate::AccessVariant'],
     ['minted_epoch', 'u64'],
+    ['auto_burn_at_zero', 'bool'],
   ],
   CommissionTerms: [
     ['bps', 'u64'],

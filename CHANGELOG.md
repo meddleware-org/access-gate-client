@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.15] - 2026-12-06
+
+- `access_gate` 0.0.15 (FU-0023, FU-0024): `ACCESS_GATE_ABORTS` has code 17 (`E_FEE_TOO_HIGH`); `OwnedAccessNft` has the optional `autoBurnAtZero`, the value snapshotted into the pass at mint (unset for a pass minted by an earlier package). The pinned Move source is `@meddleware/access-gate-sui` 0.0.15.
+- The testnet deployment record still names the earlier package until the new source is published on testnet.
+
 ## [0.0.14] - 2026-11-26
 
 - An error for a refused indexer address no longer repeats the address (it carried any credential in it); it names the origin only.

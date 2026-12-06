@@ -34,6 +34,7 @@ function coreObj(objectId: string, gateId: string, uses?: number | bigint, type 
       data: {
         gate_id: gateId,
         minted_epoch: '10',
+        auto_burn_at_zero: false,
         // The rendering a real full node returns (pinned live against a testnet pass).
         variant: uses === undefined ? { '@variant': 'UnlimitedPass' } : { '@variant': 'SingleUse', uses_remaining: String(uses) },
       },
@@ -59,12 +60,12 @@ const single = (n: bigint) => ({ kind: 'singleUse', remaining: n }) as const
 describe('parseOwnedAccessNft', () => {
   // Ids are compared normalised (`N`), because the parser pads short ids.
   it('parses an unlimited pass', () => {
-    expect(parseOwnedAccessNft(coreObj('0x1', GATE_A), NFT_TYPE)).toEqual({ objectId: N('0x1'), gateId: N(GATE_A), variant: UNLIMITED })
+    expect(parseOwnedAccessNft(coreObj('0x1', GATE_A), NFT_TYPE)).toEqual({ objectId: N('0x1'), gateId: N(GATE_A), variant: UNLIMITED, autoBurnAtZero: false })
   })
 
   // The count is a u64, so a bigint; zero is a real count (an exhausted pass), not a missing one.
   it('parses a single-use NFT with its remaining count as a bigint', () => {
-    expect(parseOwnedAccessNft(coreObj('0x2', GATE_A, 3), NFT_TYPE)).toEqual({ objectId: N('0x2'), gateId: N(GATE_A), variant: single(3n) })
+    expect(parseOwnedAccessNft(coreObj('0x2', GATE_A, 3), NFT_TYPE)).toEqual({ objectId: N('0x2'), gateId: N(GATE_A), variant: single(3n), autoBurnAtZero: false })
     expect(parseOwnedAccessNft(coreObj('0x2', GATE_A, 0), NFT_TYPE)?.variant).toEqual(single(0n))
   })
 
@@ -101,6 +102,25 @@ describe('parseOwnedAccessNft', () => {
 
   it('rejects an NFT whose gate id is not an address', () => {
     expect(parseOwnedAccessNft(coreObj('0x1', 'gate-a'), NFT_TYPE)).toBeNull()
+  })
+})
+
+describe('auto-burn snapshot', () => {
+  // An NFT whose `auto_burn_at_zero` field is whatever the test supplies, everything else valid.
+  const withBurn = (burn: unknown) => ({
+    objectId: '0xf',
+    type: NFT_TYPE,
+    json: { data: { gate_id: GATE_A, variant: { '@variant': 'UnlimitedPass' }, auto_burn_at_zero: burn } },
+  })
+
+  it('reads the snapshot taken at mint', () => {
+    expect(parseOwnedAccessNft(withBurn(true), NFT_TYPE)?.autoBurnAtZero).toBe(true)
+    expect(parseOwnedAccessNft(withBurn(false), NFT_TYPE)?.autoBurnAtZero).toBe(false)
+  })
+
+  it('leaves it unset for a pass without the field, or with a non-boolean', () => {
+    // An older package has no field; a string or a number is not a boolean and is never coerced.
+    for (const bad of [undefined, 'true', 1, null]) expect(parseOwnedAccessNft(withBurn(bad), NFT_TYPE)?.autoBurnAtZero).toBeUndefined()
   })
 })
 
@@ -215,7 +235,7 @@ describe('owned-object reads (gRPC core API)', () => {
   it('fetchAccessNftById does a typed getObject and parses it', async () => {
     const getObject = vi.fn(async () => ({ object: coreObj('0x9f', GATE_A, 4) }))
     const client: SuiObjectClient = { core: { getObject } }
-    expect(await fetchAccessNftById(client, '0x9f', NFT_TYPE)).toEqual({ objectId: N('0x9f'), gateId: N(GATE_A), variant: single(4n) })
+    expect(await fetchAccessNftById(client, '0x9f', NFT_TYPE)).toEqual({ objectId: N('0x9f'), gateId: N(GATE_A), variant: single(4n), autoBurnAtZero: false })
     expect(getObject).toHaveBeenCalledWith(expect.objectContaining({ objectId: '0x9f', include: { json: true } }))
   })
 })

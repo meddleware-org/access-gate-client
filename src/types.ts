@@ -134,6 +134,11 @@ export interface OwnedAccessNft {
   gateId: string
   /** Unlimited, or single-use with a count left. */
   variant: PassVariant
+  /**
+   * Whether the pass is deleted when its last use is spent, as snapshotted at mint (FU-0024). `undefined` for a pass
+   * minted by an earlier package version, which has no such field.
+   */
+  autoBurnAtZero?: boolean
 }
 
 /**
