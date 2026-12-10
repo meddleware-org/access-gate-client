@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.16] - 2026-12-10
+
+### Changed
+
+- Peer dependency `@mysten/sui` is `^3.0.0` (it was `^2.33.2`); developed and tested on 3.1.2. A breaking change for consumers, who move together (FU-0229, D169); no source change was needed (type-check, 167 tests, build and lint pass).
+
 ## [0.0.15] - 2026-12-06
 
 - `access_gate` 0.0.15 (FU-0023, FU-0024): `ACCESS_GATE_ABORTS` has code 17 (`E_FEE_TOO_HIGH`); `OwnedAccessNft` has the optional `autoBurnAtZero`, the value snapshotted into the pass at mint (unset for a pass minted by an earlier package). The pinned Move source is `@meddleware/access-gate-sui` 0.0.15.

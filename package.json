@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/access-gate-client",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "homepage": "https://docs.meddleware.co.uk/blockchain/sui/access-gate/",
   "type": "module",
   "description": "Client for the access_gate Move package: typed reads, events, transaction builders, abort messages and deployment ids.",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@meddleware/access-gate-sui": "0.0.15",
-    "@mysten/sui": "^2.35.0",
+    "@mysten/sui": "^3.1.1",
     "@types/node": "~26.6.5",
     "eslint": "^10.11.0",
     "jiti": "^2.7.0",
@@ -65,6 +65,6 @@
     "not dead"
   ],
   "peerDependencies": {
-    "@mysten/sui": "^2.33.2"
+    "@mysten/sui": "^3.0.0"
   }
 }

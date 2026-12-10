@@ -137,7 +137,7 @@ Every file has a header and every declaration a TSDoc comment (private declarati
 
 - The audit: [`docs/audit/access-gate-client-audit.md`](docs/audit/access-gate-client-audit.md).
 - How to propose a change: [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- Consumers (all at `^0.0.13`): `access-gate-ui`, `dao-ui`, `dashboard-ui`, `docs-site`, `dev-site`, `landing-site`, `sealed-storage-client`, `sealed-storage-ui`,
+- Consumers (their ranges are in their own `package.json`): `access-gate-ui`, `dao-ui`, `dashboard-ui`, `docs-site`, `dev-site`, `landing-site`, `sealed-storage-client`, `sealed-storage-ui`,
   `token-issuance-ui`, `treasury-ui`, `walrus-storage-kit`, `walrus-storage-ui`; release them after this package. The Move package: `access-gate-sui`.
 
 ## Interoperability
