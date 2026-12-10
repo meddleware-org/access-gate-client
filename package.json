@@ -47,7 +47,7 @@
     "lint": "npm run lint:js"
   },
   "devDependencies": {
-    "@meddleware/access-gate-sui": "0.0.15",
+    "@meddleware/access-gate-sui": "0.0.16",
     "@mysten/sui": "^2.35.0",
     "@types/node": "~26.6.5",
     "eslint": "^10.11.0",
