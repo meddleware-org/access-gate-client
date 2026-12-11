@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-10
+
+- The recorded testnet deployment follows the republished `access_gate` (`@meddleware/access-gate-sui` 0.0.17, package `0xde8318d6…2b93`; FU-0244). The live read-path integration suite passes against it (37 passed, 13 skipped).
+
 ## [0.0.16] - 2026-12-10
 
 ### Changed
